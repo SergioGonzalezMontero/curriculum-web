@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sergio González Montero | Backend & AI Software Developer</title>
+    <meta name="description" content="Currículum y Portfolio profesional de Sergio González Montero. Backend & AI Software Developer especializado en Python, Java, SQL, LLMs, Docker y Linux.">
+
+    <!-- =========================================================================
+         ANALÍTICA WEB GRATUITA Y PRIVADA (PARA MEDIR VISITAS EN TIEMPO REAL)
+         Pega aquí el código de Cloudflare Web Analytics o GoatCounter cuando la subas:
+         Ejemplo GoatCounter:
+         <script data-goatcounter="https://tu-usuario.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+         ========================================================================= -->
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#0f344e',
+                            900: '#0a2538',
+                            950: '#071926',
+                        },
+                        accent: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        },
+                        terminal: {
+                            400: '#34d399',
+                            500: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Estilos base y transiciones suaves */
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Glassmorphism sutil */
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Avatar estrictamente contenido en 156px x 156px */
+        .avatar-container {
+            width: 156px;
+            height: 156px;
+            min-width: 156px;
+            min-height: 156px;
+            max-width: 156px;
+            max-height: 156px;
+            border-radius: 9999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Scrollbar personalizada para bloques de código y terminal */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #071926;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e4966;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* Estilos optimizados para impresión / guardar en PDF */
+        @media print {
+            nav, #terminal-box, .no-print, #toast-notification {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .print-clean {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                color: #0f172a !important;
+            }
+            .text-slate-300, .text-slate-400 {
+                color: #334155 !important;
+            }
+            .text-white {
+                color: #0f172a !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-accent-400 selection:text-navy-950">
+
+    <!-- ==================== BARRA DE NAVEGACIÓN FIJA ==================== -->
+    <nav class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-sky-900/40 bg-white/85 dark:bg-navy-950/85 glass-card">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#" class="font-mono font-bold text-base sm:text-lg tracking-tight flex items-center gap-2 text-navy-900 dark:text-white group">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent-400 group-hover:animate-ping"></span>
+                <span>SergioGonzález<span class="text-accent-400">.dev</span></span>
+            </a>
+
+            <!-- Enlaces de navegación (Desktop) -->
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#perfil" class="hover:text-accent-500 dark:hover:text-accent-400 transition-colors">Perfil</a>
+                <a href="#proyectos" class="hover:text-accent-500 dark:hover:text-accent-400 transition-colors">Proyectos IA</a>
+                <a href="#experiencia" class="hover:text-accent-500 dark:hover:text-accent-400 transition-colors">Experiencia</a>
+                <a href="#stack" class="hover:text-accent-500 dark:hover:text-accent-400 transition-colors">Stack</a>
+                <a href="#formacion" class="hover:text-accent-500 dark:hover:text-accent-400 transition-colors">Formación</a>
+            </div>
+
+            <!-- Controles: Modo Claro/Oscuro e Imprimir PDF -->
+            <div class="flex items-center gap-2.5">
+                <button id="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema" class="p-2.5 rounded-xl border border-slate-200 dark:border-sky-800/60 bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-accent-400 hover:border-accent-400 transition-all cursor-pointer">
+                    <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                </button>
+
+                <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-900 dark:bg-accent-400 text-white dark:text-navy-950 font-semibold text-xs sm:text-sm hover:opacity-90 transition-all shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Imprimir / PDF</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+
+        <!-- 1. HERO SECTION -->
+        <header class="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-900 to-navy-950 text-white border border-sky-800/40 shadow-2xl p-6 sm:p-10 relative overflow-hidden">
+            <!-- Resplandor ambiental decorativo -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-accent-400/10 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-terminal-400/10 blur-3xl"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Columna Izquierda/Central: Foto + Datos Principales (7 cols) -->
+                <div class="lg:col-span-7 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-6">
+                    
+                    <!-- Avatar Circular Estricto 156x156px -->
+                    <div class="avatar-container border-2 border-accent-400 shadow-[0_0_25px_rgba(56,189,248,0.25)] bg-navy-950 shrink-0">
+                        <img 
+                            src="foto.jpeg" 
+                            alt="Sergio González Montero" 
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; document.getElementById('sg-initials-fallback').style.display='flex';"
+                        >
+                        <div id="sg-initials-fallback" style="display: none;" class="w-full h-full bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 items-center justify-center flex-col select-none">
+                            <span class="font-sans font-extrabold text-4xl tracking-tight text-white">SG</span>
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-accent-400 mt-1">DEV // AI</span>
+                        </div>
+                    </div>
+
+                    <!-- Información Principal -->
+                    <div class="space-y-3 flex-1">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-400/10 border border-accent-400/30 text-accent-400 font-mono text-xs">
+                            <span class="w-2 h-2 rounded-full bg-terminal-400 animate-pulse"></span>
+                            <span>Disponible para retos Backend & AI</span>
+                        </div>
+
+                        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                            Sergio González Montero
+                        </h1>
+
+                        <p class="font-mono text-xs sm:text-sm text-accent-400 font-medium">
+                            Backend & AI Software Developer · Python · Java · SQL · LLMs · Docker
+                        </p>
+
+                        <!-- Ubicación, idiomas y disponibilidad -->
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1.5 text-xs text-slate-300 pt-1">
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-accent-400"></i>
+                                Fuenlabrada, Madrid
+                            </span>
+                            <span class="text-slate-600">•</span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-language text-accent-400"></i>
+                                Inglés B2 (MCER)
+                            </span>
+                            <span class="text-slate-600">•</span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-plane-departure text-accent-400"></i>
+                                Actualmente trabajando
+                            </span>
+                            <span class="text-slate-600">•</span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-car text-accent-400"></i>
+                                Carnet B y vehículo propio
+                            </span>
+                        </div>
+
+                        <!-- Botones de Contacto y Enlaces -->
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-3">
+                            <button onclick="copyToClipboard('gonmonsergio@gmail.com', 'Email copiado al portapapeles')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-accent-400 hover:bg-sky-300 text-navy-950 font-semibold text-xs transition-all shadow-md cursor-pointer">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>gonmonsergio@gmail.com</span>
+                                <i class="fa-regular fa-copy opacity-75"></i>
+                            </button>
+
+                            <button onclick="copyToClipboard('+34 622 506 295', 'Teléfono copiado al portapapeles')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 font-medium text-xs transition-all cursor-pointer">
+                                <i class="fa-solid fa-phone text-accent-400"></i>
+                                <span>+34 622 506 295</span>
+                            </button>
+
+                            <a href="https://github.com/SergioGonzalezMontero" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-medium transition-all">
+                                <i class="fa-brands fa-github text-sm"></i>
+                                <span>GitHub</span>
+                            </a>
+
+                            <a href="https://linkedin.com/in/sergiogonmon" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-medium transition-all">
+                                <i class="fa-brands fa-linkedin text-sm text-accent-400"></i>
+                                <span>LinkedIn</span>
+                            </a>
+
+                            <a href="https://sergiogonzalezmontero.github.io/curriculum-web" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 border border-sky-400/30 font-mono text-xs transition-all">
+                                <i class="fa-solid fa-globe text-accent-400"></i>
+                                <span>CurriculumWebSergioGonzalez.com</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Mini-Terminal Bash Interactiva (5 cols) -->
+                <div id="terminal-box" class="lg:col-span-5 rounded-2xl bg-[#040f17] border border-sky-800/60 shadow-xl overflow-hidden flex flex-col">
+                    <!-- Barra superior estilo ventana Ubuntu/macOS -->
+                    <div class="px-4 py-2.5 bg-navy-950 border-b border-sky-900/50 flex items-center justify-between">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                        </div>
+                        <span class="font-mono text-[11px] text-slate-400">sergio@ubuntu-server:~</span>
+                        <span class="font-mono text-[10px] text-terminal-400">bash</span>
+                    </div>
+
+                    <!-- Salida de terminal -->
+                    <div id="terminal-output" class="p-4 font-mono text-xs text-slate-300 space-y-2 h-44 overflow-y-auto">
+                        <div class="text-slate-400">Bienvenido al entorno interactivo de Sergio. Escribe <span class="text-accent-400">help</span> o pulsa un comando rápido:</div>
+                        <div><span class="text-terminal-400">sergio@ubuntu-server:~$</span> <span class="text-white">whoami</span></div>
+                        <div class="text-slate-300 pl-2 border-l-2 border-accent-400/50">Backend & AI Developer | Python, Java/Spring Boot, SQL, LLMs & Docker on Linux.</div>
+                    </div>
+
+                    <!-- Botones rápidos de comandos -->
+                    <div class="px-3 py-2 bg-navy-950/80 border-t border-sky-900/40 flex flex-wrap gap-1.5">
+                        <button onclick="runTerminalCommand('stack')" class="px-2 py-0.5 rounded bg-sky-950 hover:bg-accent-400 hover:text-navy-950 text-accent-400 font-mono text-[11px] border border-sky-800/60 transition-colors cursor-pointer">stack</button>
+                        <button onclick="runTerminalCommand('projects')" class="px-2 py-0.5 rounded bg-sky-950 hover:bg-accent-400 hover:text-navy-950 text-accent-400 font-mono text-[11px] border border-sky-800/60 transition-colors cursor-pointer">projects</button>
+                        <button onclick="runTerminalCommand('docker ps')" class="px-2 py-0.5 rounded bg-sky-950 hover:bg-accent-400 hover:text-navy-950 text-accent-400 font-mono text-[11px] border border-sky-800/60 transition-colors cursor-pointer">docker ps</button>
+                        <button onclick="runTerminalCommand('contact')" class="px-2 py-0.5 rounded bg-sky-950 hover:bg-accent-400 hover:text-navy-950 text-accent-400 font-mono text-[11px] border border-sky-800/60 transition-colors cursor-pointer">contact</button>
+                        <button onclick="runTerminalCommand('clear')" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-700 text-slate-400 font-mono text-[11px] border border-slate-800 transition-colors cursor-pointer">clear</button>
+                    </div>
+
+                    <!-- Input de comando -->
+                    <form onsubmit="handleTerminalSubmit(event)" class="px-3 py-2 bg-[#030b12] border-t border-sky-900/50 flex items-center gap-2">
+                        <span class="font-mono text-xs text-terminal-400 shrink-0">$</span>
+                        <input id="terminal-input" type="text" placeholder="Escribe un comando (help, whoami, stack...)" autocomplete="off" class="w-full bg-transparent font-mono text-xs text-white focus:outline-none placeholder:text-slate-600">
+                    </form>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. PERFIL PROFESIONAL -->
+        <section id="perfil" class="rounded-2xl bg-white dark:bg-navy-900/70 border border-slate-200 dark:border-sky-900/50 p-6 sm:p-8 shadow-sm print-clean">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-xl bg-accent-400/15 text-accent-500 dark:text-accent-400 flex items-center justify-center">
+                    <i class="fa-solid fa-terminal"></i>
+                </div>
+                <h2 class="text-xl font-bold tracking-tight">Perfil Profesional</h2>
+            </div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                Desarrollador de software orientado a Backend e Inteligencia Artificial, y estudiante de Ingeniería Informática. Experiencia en desarrollo de aplicaciones, automatización de procesos mediante Python e integración de APIs y modelos LLM. Conocimientos de Java, Spring Boot, bases de datos SQL y despliegue de aplicaciones con Docker sobre Linux. Complemento mi formación y proyectos técnicos con experiencia profesional en entornos empresariales críticos, resolución de incidencias y automatización de procesos.
+            </p>
+        </section>
+
+        <!-- 3. PROYECTOS TÉCNICOS DE DESARROLLO E IA (2026 – ACTUALIDAD) -->
+        <section id="proyectos" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-accent-400/15 text-accent-500 dark:text-accent-400 flex items-center justify-center">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold tracking-tight">Proyectos Técnicos de Desarrollo e IA</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Arquitecturas reales en producción sobre servidores Linux y contenedores Docker</p>
+                    </div>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-terminal-500/10 text-emerald-700 dark:text-terminal-400 border border-terminal-500/30 self-start sm:self-auto">
+                    2026 – Actualidad
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- PROYECTO 1: Agentes de IA y Automatización de Correo -->
+                <article class="rounded-2xl bg-white dark:bg-navy-900/70 border border-slate-200 dark:border-sky-900/50 p-6 shadow-sm flex flex-col justify-between space-y-5 print-clean">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-terminal-500/15 text-emerald-700 dark:text-terminal-400 border border-terminal-500/30 font-semibold">
+                                2026 – Actualidad
+                            </span>
+                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Ubuntu Server · Docker · Selkies/VNC</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                            Agentes de IA y Automatización de Correo en Infraestructura Linux/Docker
+                        </h3>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Desarrollo en Python de agentes conectados a APIs de modelos LLM para leer, clasificar y automatizar flujos de correo electrónico, gestionando respuestas estructuradas, logs y reintentos ante errores de API. Administración de servidor Ubuntu con servicios aislados en contenedores Docker y acceso remoto gráfico vía web (Selkies/VNC).
+                        </p>
+
+                        <!-- Tags tecnológicos -->
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-accent-400 font-mono text-xs border border-slate-200 dark:border-sky-800/50">Python</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-accent-400 font-mono text-xs border border-slate-200 dark:border-sky-800/50">LLMs / JSON Schema</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-accent-400 font-mono text-xs border border-slate-200 dark:border-sky-800/50">Docker</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-accent-400 font-mono text-xs border border-slate-200 dark:border-sky-800/50">Ubuntu Server</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-accent-400 font-mono text-xs border border-slate-200 dark:border-sky-800/50">Selkies / VNC</span>
+                        </div>
+                    </div>
+
+                    <!-- Inspector Interactivo de Arquitectura -->
+                    <div class="rounded-xl bg-slate-900 dark:bg-navy-950 border border-slate-800 dark:border-sky-900/60 overflow-hidden no-print">
+                        <div class="px-3 py-2 bg-slate-950 dark:bg-[#05121c] border-b border-slate-800 dark:border-sky-900/50 flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] text-slate-400">Inspector de Flujo IA</span>
+                            <div class="flex gap-1">
+                                <button onclick="setAiTab(1)" id="ai-tab-1" class="px-2 py-1 rounded text-[11px] font-mono bg-accent-400 text-navy-950 font-semibold transition-colors cursor-pointer">1. Ingesta IMAP</button>
+                                <button onclick="setAiTab(2)" id="ai-tab-2" class="px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white transition-colors cursor-pointer">2. LLM JSON</button>
+                                <button onclick="setAiTab(3)" id="ai-tab-3" class="px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white transition-colors cursor-pointer">3. Ejecución & Logs</button>
+                            </div>
+                        </div>
+                        <pre id="ai-code-viewer" class="p-3.5 font-mono text-xs text-sky-300 overflow-x-auto leading-relaxed"><code># 1. Listener IMAP con reintentos exponenciales
+async def fetch_unread_emails(client):
+    messages = await client.search("UNSEEN")
+    for uid in messages:
+        raw_mail = await client.fetch(uid, ["RFC822"])
+        yield parse_mime_payload(raw_mail)</code></pre>
+                    </div>
+                </article>
+
+                <!-- PROYECTO 2: Sistema de Trading Algorítmico Contenerizado (MT5) -->
+                <article class="rounded-2xl bg-white dark:bg-navy-900/70 border border-slate-200 dark:border-sky-900/50 p-6 shadow-sm flex flex-col justify-between space-y-5 print-clean">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-terminal-500/15 text-emerald-700 dark:text-terminal-400 border border-terminal-500/30 font-semibold">
+                                2026 – Actualidad
+                            </span>
+                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">MetaTrader 5 · XAUUSD · 24/7</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                            Sistema de Trading Algorítmico Contenerizado (MT5)
+                        </h3>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Implementación de lógica algorítmica y ejecución automatizada sobre MetaTrader 5 encapsulado en contenedores Docker sobre Linux para operativa continua 24/7 en activos de alta volatilidad (XAUUSD). Optimización y auditoría de riesgo mediante backtesting histórico.
+                        </p>
+
+                        <!-- Tags tecnológicos -->
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-accent-400 font-mono text-xs border border-slate-200 dark:border-sky-800/50">MetaTrader 5</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-accent-400 font-mono text-xs border border-slate-200 dark:border-sky-800/50">Docker / Linux</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-accent-400 font-mono text-xs border border-slate-200 dark:border-sky-800/50">Backtesting</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-accent-400 font-mono text-xs border border-slate-200 dark:border-sky-800/50">XAUUSD</span>
+                        </div>
+                    </div>
+
+                    <!-- Pestañas Interactivo: Métricas Backtesting vs Arquitectura Docker -->
+                    <div class="rounded-xl bg-slate-900 dark:bg-navy-950 border border-slate-800 dark:border-sky-900/60 overflow-hidden">
+                        <div class="px-3 py-2 bg-slate-950 dark:bg-[#05121c] border-b border-slate-800 dark:border-sky-900/50 flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] text-slate-400">Telemetría & Infraestructura</span>
+                            <div class="flex gap-1 no-print">
+                                <button onclick="setMt5Tab('metrics')" id="mt5-tab-metrics" class="px-2.5 py-1 rounded text-[11px] font-mono bg-accent-400 text-navy-950 font-semibold transition-colors cursor-pointer">Métricas Backtesting</button>
+                                <button onclick="setMt5Tab('docker')" id="mt5-tab-docker" class="px-2.5 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white transition-colors cursor-pointer">Arquitectura Docker</button>
+                            </div>
+                        </div>
+
+                        <!-- Vista 1: Métricas Backtesting -->
+                        <div id="mt5-view-metrics" class="p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <div class="p-2.5 rounded-lg bg-navy-900/90 border border-sky-800/40">
+                                <div class="text-[10px] font-mono text-slate-400 uppercase">Profit Factor</div>
+                                <div class="text-lg font-bold font-mono text-terminal-400 mt-0.5">1.54</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-navy-900/90 border border-sky-800/40">
+                                <div class="text-[10px] font-mono text-slate-400 uppercase">Recovery Factor</div>
+                                <div class="text-lg font-bold font-mono text-accent-400 mt-0.5">2.96</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-navy-900/90 border border-sky-800/40">
+                                <div class="text-[10px] font-mono text-slate-400 uppercase">Activo</div>
+                                <div class="text-sm font-bold font-mono text-white mt-1">XAUUSD</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-navy-900/90 border border-sky-800/40">
+                                <div class="text-[10px] font-mono text-slate-400 uppercase">Operativa</div>
+                                <div class="text-sm font-bold font-mono text-emerald-400 mt-1">24/7 Docker</div>
+                            </div>
+                        </div>
+
+                        <!-- Vista 2: docker-compose.yml -->
+                        <pre id="mt5-view-docker" style="display: none;" class="p-3.5 font-mono text-xs text-emerald-300 overflow-x-auto leading-relaxed"><code>services:
+  mt5-algo-engine:
+    image: custom/mt5-linux-wine:latest
+    container_name: mt5_xauusd_prod
+    restart: always
+    volumes:
+      - ./experts:/config/.wine/drive_c/MT5/MQL5/Experts
+    environment:
+      - SYMBOL=XAUUSD
+      - RISK_AUDIT_MODE=STRICT</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. EXPERIENCIA PROFESIONAL -->
+        <section id="experiencia" class="rounded-2xl bg-white dark:bg-navy-900/70 border border-slate-200 dark:border-sky-900/50 p-6 sm:p-8 shadow-sm space-y-6 print-clean">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-accent-400/15 text-accent-500 dark:text-accent-400 flex items-center justify-center">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h2 class="text-xl font-bold tracking-tight">Experiencia Profesional</h2>
+            </div>
+
+            <!-- Línea de tiempo -->
+            <div class="relative border-l-2 border-slate-200 dark:border-sky-800/70 ml-3 pl-6 sm:pl-8 space-y-8">
+                
+                <!-- Puesto 1 -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-accent-400 ring-4 ring-white dark:ring-navy-900"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                            Técnico de Implantación de Software (SGA Inditex)
+                        </h3>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-accent-400/15 text-sky-700 dark:text-accent-400 font-semibold self-start">
+                            Dic. 2024 – Actualidad
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">
+                        T-Systems Iberia · Madrid (Híbrido) · Disponibilidad internacional
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-chevron-right text-accent-400 text-xs mt-1.5"></i>
+                            <span><strong>Automatización y scripting:</strong> Desarrollo de scripts en Python y SQL para agilizar tareas de soporte operativo y administración en entornos Linux.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-chevron-right text-accent-400 text-xs mt-1.5"></i>
+                            <span><strong>Diagnóstico Nivel 2/3:</strong> Resolución de incidencias críticas en producción mediante consultas avanzadas en SQL y análisis de logs.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-chevron-right text-accent-400 text-xs mt-1.5"></i>
+                            <span><strong>Despliegue en producción:</strong> Implantación y configuración de sistemas de gestión de almacenes (SGA) e intervención in situ en arranques operativos en España, Reino Unido y Alemania.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Puesto 2 -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-400 dark:bg-sky-700 ring-4 ring-white dark:ring-navy-900"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                            Técnico Informático y Sistemas
+                        </h3>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-sky-800/50 self-start">
+                            Jun. 2022 – Dic. 2024
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">
+                        Universia Teleservicios S.L. · Madrid
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-chevron-right text-accent-400 text-xs mt-1.5"></i>
+                            <span><strong>Automatización interna:</strong> Creación de utilidades y scripts en Python y JavaScript para automatizar tareas repetitivas de soporte y gestión.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-chevron-right text-accent-400 text-xs mt-1.5"></i>
+                            <span><strong>Continuidad operativa:</strong> Mantenimiento preventivo y correctivo de sistemas informáticos, asegurando disponibilidad y seguridad de los puestos.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Trayectoria previa -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-white dark:ring-navy-900"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">
+                            Trayectoria previa
+                        </h3>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-sky-800/50 self-start">
+                            2008 – 2022
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Gestión administrativa, coordinación de equipos y atención al cliente en Universia Teleservicios (2021–2022), INJUVE (2019–2020), estancias internacionales Erasmus en Irlanda (2019) y Malta (2018), y sector retail.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. STACK TECNOLÓGICO CON FILTRO INTERACTIVO -->
+        <section id="stack" class="rounded-2xl bg-white dark:bg-navy-900/70 border border-slate-200 dark:border-sky-900/50 p-6 sm:p-8 shadow-sm space-y-6 print-clean">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-accent-400/15 text-accent-500 dark:text-accent-400 flex items-center justify-center">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold tracking-tight">Stack Tecnológico</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Filtra por área de especialización</p>
+                    </div>
+                </div>
+
+                <!-- Botones de filtro -->
+                <div class="flex flex-wrap gap-1.5 no-print" id="stack-filters">
+                    <button onclick="filterStack('all', this)" class="stack-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-900 dark:bg-accent-400 text-white dark:text-navy-950 transition-all cursor-pointer">Todos</button>
+                    <button onclick="filterStack('backend', this)" class="stack-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 hover:border-accent-400 border border-slate-200 dark:border-sky-800/50 transition-all cursor-pointer">Backend</button>
+                    <button onclick="filterStack('ia', this)" class="stack-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 hover:border-accent-400 border border-slate-200 dark:border-sky-800/50 transition-all cursor-pointer">IA</button>
+                    <button onclick="filterStack('db', this)" class="stack-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 hover:border-accent-400 border border-slate-200 dark:border-sky-800/50 transition-all cursor-pointer">Bases de Datos</button>
+                    <button onclick="filterStack('devops', this)" class="stack-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 hover:border-accent-400 border border-slate-200 dark:border-sky-800/50 transition-all cursor-pointer">DevOps y Sistemas</button>
+                    <button onclick="filterStack('otros', this)" class="stack-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 hover:border-accent-400 border border-slate-200 dark:border-sky-800/50 transition-all cursor-pointer">Otros</button>
+                </div>
+            </div>
+
+            <!-- Grid de tecnologías -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3" id="stack-grid">
+                <!-- Backend -->
+                <div data-cat="backend" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-brands fa-python text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">Python</div>
+                        <div class="text-[10px] font-mono text-slate-400">Backend</div>
+                    </div>
+                </div>
+                <div data-cat="backend" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-brands fa-java text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">Java (JSE/JEE)</div>
+                        <div class="text-[10px] font-mono text-slate-400">Backend</div>
+                    </div>
+                </div>
+                <div data-cat="backend" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-solid fa-leaf text-terminal-500 dark:text-terminal-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">Spring Boot</div>
+                        <div class="text-[10px] font-mono text-slate-400">Backend</div>
+                    </div>
+                </div>
+                <div data-cat="backend" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-solid fa-network-wired text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">APIs REST</div>
+                        <div class="text-[10px] font-mono text-slate-400">Backend</div>
+                    </div>
+                </div>
+
+                <!-- IA -->
+                <div data-cat="ia" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-solid fa-brain text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">LLMs</div>
+                        <div class="text-[10px] font-mono text-slate-400">Inteligencia Artificial</div>
+                    </div>
+                </div>
+                <div data-cat="ia" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-solid fa-plug text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">Integración de APIs</div>
+                        <div class="text-[10px] font-mono text-slate-400">Inteligencia Artificial</div>
+                    </div>
+                </div>
+                <div data-cat="ia" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-solid fa-robot text-terminal-500 dark:text-terminal-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">Agentes de IA</div>
+                        <div class="text-[10px] font-mono text-slate-400">Inteligencia Artificial</div>
+                    </div>
+                </div>
+
+                <!-- Bases de Datos -->
+                <div data-cat="db" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-solid fa-database text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">SQL</div>
+                        <div class="text-[10px] font-mono text-slate-400">Bases de Datos</div>
+                    </div>
+                </div>
+                <div data-cat="db" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-solid fa-server text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">MySQL</div>
+                        <div class="text-[10px] font-mono text-slate-400">Bases de Datos</div>
+                    </div>
+                </div>
+                <div data-cat="db" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-solid fa-table text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">MS SQL Server</div>
+                        <div class="text-[10px] font-mono text-slate-400">Bases de Datos</div>
+                    </div>
+                </div>
+                <div data-cat="db" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-solid fa-hard-drive text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">MariaDB</div>
+                        <div class="text-[10px] font-mono text-slate-400">Bases de Datos</div>
+                    </div>
+                </div>
+
+                <!-- DevOps y Sistemas -->
+                <div data-cat="devops" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-brands fa-linux text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">Linux (Ubuntu)</div>
+                        <div class="text-[10px] font-mono text-slate-400">DevOps y Sistemas</div>
+                    </div>
+                </div>
+                <div data-cat="devops" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-brands fa-docker text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">Docker</div>
+                        <div class="text-[10px] font-mono text-slate-400">DevOps y Sistemas</div>
+                    </div>
+                </div>
+                <div data-cat="devops" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-brands fa-git-alt text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">Git</div>
+                        <div class="text-[10px] font-mono text-slate-400">DevOps y Sistemas</div>
+                    </div>
+                </div>
+                <div data-cat="devops" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-brands fa-github text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">GitHub</div>
+                        <div class="text-[10px] font-mono text-slate-400">DevOps y Sistemas</div>
+                    </div>
+                </div>
+
+                <!-- Otros -->
+                <div data-cat="otros" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-brands fa-js text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">JavaScript</div>
+                        <div class="text-[10px] font-mono text-slate-400">Otros</div>
+                    </div>
+                </div>
+                <div data-cat="otros" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-solid fa-code text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">C#</div>
+                        <div class="text-[10px] font-mono text-slate-400">Otros</div>
+                    </div>
+                </div>
+                <div data-cat="otros" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-brands fa-html5 text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">HTML5</div>
+                        <div class="text-[10px] font-mono text-slate-400">Otros</div>
+                    </div>
+                </div>
+                <div data-cat="otros" class="stack-item p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-sky-800/40 flex items-center gap-3 hover:border-accent-400 transition-all">
+                    <i class="fa-brands fa-css3-alt text-accent-500 dark:text-accent-400 text-lg"></i>
+                    <div>
+                        <div class="font-semibold text-sm">CSS3</div>
+                        <div class="text-[10px] font-mono text-slate-400">Otros</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FORMACIÓN ACADÉMICA Y CERTIFICACIONES -->
+        <section id="formacion" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Formación Académica (7 cols) -->
+            <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-navy-900/70 border border-slate-200 dark:border-sky-900/50 p-6 sm:p-8 shadow-sm space-y-5 print-clean">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-accent-400/15 text-accent-500 dark:text-accent-400 flex items-center justify-center">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight">Formación Académica</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950/80 border border-slate-200 dark:border-sky-800/40">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">Grado en Ingeniería Informática</h3>
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-accent-400/15 text-sky-700 dark:text-accent-400 font-semibold">2025 – Actualidad</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Universidad Internacional de Valencia (VIU)</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950/80 border border-slate-200 dark:border-sky-800/40">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">CFGS Desarrollo de Aplicaciones Multiplataforma (DAM)</h3>
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-terminal-500/15 text-emerald-700 dark:text-terminal-400 font-semibold">Nota media: 8.5</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">IES Gaspar Melchor de Jovellanos · 2022 – 2024</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950/80 border border-slate-200 dark:border-sky-800/40">
+                        <h3 class="font-bold text-slate-900 dark:text-white text-sm">Titulaciones Superiores Previas</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                            CFGS en Administración y Finanzas, Asistencia a la Dirección e Instalaciones Electrotécnicas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificaciones y Competencias (5 cols) -->
+            <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-navy-900/70 border border-slate-200 dark:border-sky-900/50 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6 print-clean">
+                <div class="space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-accent-400/15 text-accent-500 dark:text-accent-400 flex items-center justify-center">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <h2 class="text-xl font-bold tracking-tight">Certificaciones</h2>
+                    </div>
+
+                    <ul class="space-y-3 text-sm">
+                        <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/80 border border-slate-200 dark:border-sky-800/40 flex items-start gap-3">
+                            <i class="fa-brands fa-linux text-accent-400 text-lg mt-0.5"></i>
+                            <div>
+                                <div class="font-semibold text-slate-900 dark:text-white">Fundamentos de Linux</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">LearnQuest · 2025</div>
+                            </div>
+                        </li>
+                        <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/80 border border-slate-200 dark:border-sky-800/40 flex items-start gap-3">
+                            <i class="fa-brands fa-js text-accent-400 text-lg mt-0.5"></i>
+                            <div>
+                                <div class="font-semibold text-slate-900 dark:text-white">Desarrollo JavaScript</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Formación especializada · 40 horas</div>
+                            </div>
+                        </li>
+                        <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/80 border border-slate-200 dark:border-sky-800/40 flex items-start gap-3">
+                            <i class="fa-solid fa-code text-accent-400 text-lg mt-0.5"></i>
+                            <div>
+                                <div class="font-semibold text-slate-900 dark:text-white">Programación en C#</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Formación especializada · 30 horas</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Banner disponibilidad -->
+                <div class="p-4 rounded-xl bg-gradient-to-r from-navy-900 to-navy-800 text-white border border-sky-700/40">
+                    <div class="font-mono text-xs text-accent-400 mb-1">// Disponibilidad & Movilidad</div>
+                    <p class="text-xs text-slate-200 leading-relaxed">
+                        Inglés B2 (MCER) · Experiencia internacional en Reino Unido, Alemania, Irlanda y Malta · Carnet B y vehículo propio.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-200 dark:border-sky-900/40 py-8 mt-12 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p class="font-mono">
+                &copy; 2026 Sergio González Montero · Backend & AI Software Developer
+            </p>
+            <p>
+                <a href="https://sergiogonzalezmontero.github.io/curriculum-web" target="_blank" rel="noopener noreferrer" class="text-accent-500 dark:text-accent-400 hover:underline font-mono">
+                    CurriculumWebSergioGonzalez.com
+                </a>
+                ·
+                <a href="https://github.com/SergioGonzalezMontero" target="_blank" rel="noopener noreferrer" class="hover:text-accent-400 transition-colors">
+                    GitHub
+                </a>
+                ·
+                <a href="https://linkedin.com/in/sergiogonmon" target="_blank" rel="noopener noreferrer" class="hover:text-accent-400 transition-colors">
+                    LinkedIn
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== NOTIFICACIÓN TOAST ==================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-3 rounded-xl bg-navy-900 text-white border border-accent-400/50 shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-terminal-400"></i>
+            <span id="toast-message">Copiado al portapapeles</span>
+        </div>
+    </div>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        // 1. Alternancia Modo Oscuro / Modo Claro
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                html.classList.add('dark');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+
+        // 2. Copiar al portapapeles con notificación Toast (compatible con iframes)
+        function copyToClipboard(text, message) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                showToast('No se pudo copiar: ' + text);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // 3. Mini-Terminal Bash Interactiva
+        const terminalCommands = {
+            help: `Comandos disponibles: <span class="text-accent-400">whoami</span>, <span class="text-accent-400">stack</span>, <span class="text-accent-400">projects</span>, <span class="text-accent-400">docker ps</span>, <span class="text-accent-400">contact</span>, <span class="text-accent-400">clear</span>`,
+            whoami: `Sergio González Montero — Backend & AI Software Developer (Madrid, ES) · Inglés B2 · Disponibilidad internacional.`,
+            stack: `Backend: Python, Java (JSE/JEE), Spring Boot, REST | IA: LLMs, Agentes | DB: SQL, MySQL, SQL Server, MariaDB | Ops: Linux Ubuntu, Docker, Git`,
+            projects: `1) Agentes de IA & Automatización de Correo (2026-Act.) [Python/LLM/Docker]<br>2) Trading Algorítmico MT5 XAUUSD (2026-Act.) [PF: 1.54 | RF: 2.96]`,
+            'docker ps': `CONTAINER ID   IMAGE                    STATUS          NAMES<br>a8f31c902b11   sergio/ai-mail-agent     Up 42 days      ai_mail_orchestrator<br>e4d92b710c44   custom/mt5-linux-wine    Up 42 days      mt5_xauusd_prod<br>91c04a551f09   selkies/ubuntu-vnc       Up 42 days      remote_desktop_web`,
+            contact: `Email: <span class="text-accent-400">gonmonsergio@gmail.com</span> | Tel: <span class="text-accent-400">+34 622 506 295</span> | Web: CurriculumWebSergioGonzalez.com`
+        };
+
+        function runTerminalCommand(cmd) {
+            const output = document.getElementById('terminal-output');
+            const cleanCmd = cmd.trim().toLowerCase();
+
+            if (cleanCmd === 'clear') {
+                output.innerHTML = '';
+                return;
+            }
+
+            const cmdLine = document.createElement('div');
+            cmdLine.innerHTML = `<span class="text-terminal-400">sergio@ubuntu-server:~$</span> <span class="text-white">${escapeHtml(cmd)}</span>`;
+            output.appendChild(cmdLine);
+
+            const resLine = document.createElement('div');
+            resLine.className = 'text-slate-300 pl-2 border-l-2 border-accent-400/50';
+            if (terminalCommands[cleanCmd]) {
+                resLine.innerHTML = terminalCommands[cleanCmd];
+            } else {
+                resLine.innerHTML = `bash: ${escapeHtml(cmd)}: comando no encontrado. Escribe <span class="text-accent-400">help</span>.`;
+            }
+            output.appendChild(resLine);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function handleTerminalSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('terminal-input');
+            if (input.value.trim() !== '') {
+                runTerminalCommand(input.value);
+                input.value = '';
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 4. Pestañas interactivas Proyecto 1 (Agentes IA)
+        const aiSnippets = {
+            1: `# 1. Listener IMAP con reintentos exponenciales
+async def fetch_unread_emails(client):
+    messages = await client.search("UNSEEN")
+    for uid in messages:
+        raw_mail = await client.fetch(uid, ["RFC822"])
+        yield parse_mime_payload(raw_mail)`,
+            2: `{
+  "intent": "INCIDENCIA_PRODUCCION",
+  "priority": "HIGH",
+  "requires_human_review": false,
+  "suggested_action": "CREATE_TICKET_SGA",
+  "confidence": 0.97
+}`,
+            3: `# 3. Orquestación y auditoría en contenedor Docker
+logger.info("[AGENT_OK] Ticket creado | Latencia LLM: 410ms")
+await dispatcher.route(action=payload.suggested_action)
+await db.commit_audit_log(email_id=uid, status="PROCESSED")`
+        };
+
+        function setAiTab(step) {
+            const viewer = document.getElementById('ai-code-viewer');
+            viewer.innerHTML = `<code>${escapeHtml(aiSnippets[step])}</code>`;
+
+            [1, 2, 3].forEach(i => {
+                const btn = document.getElementById(`ai-tab-${i}`);
+                if (i === step) {
+                    btn.className = 'px-2 py-1 rounded text-[11px] font-mono bg-accent-400 text-navy-950 font-semibold transition-colors cursor-pointer';
+                } else {
+                    btn.className = 'px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white transition-colors cursor-pointer';
+                }
+            });
+        }
+
+        // 5. Pestañas interactivas Proyecto 2 (Trading MT5)
+        function setMt5Tab(tab) {
+            const metricsView = document.getElementById('mt5-view-metrics');
+            const dockerView = document.getElementById('mt5-view-docker');
+            const btnMetrics = document.getElementById('mt5-tab-metrics');
+            const btnDocker = document.getElementById('mt5-tab-docker');
+
+            if (tab === 'metrics') {
+                metricsView.style.display = 'grid';
+                dockerView.style.display = 'none';
+                btnMetrics.className = 'px-2.5 py-1 rounded text-[11px] font-mono bg-accent-400 text-navy-950 font-semibold transition-colors cursor-pointer';
+                btnDocker.className = 'px-2.5 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white transition-colors cursor-pointer';
+            } else {
+                metricsView.style.display = 'none';
+                dockerView.style.display = 'block';
+                btnDocker.className = 'px-2.5 py-1 rounded text-[11px] font-mono bg-accent-400 text-navy-950 font-semibold transition-colors cursor-pointer';
+                btnMetrics.className = 'px-2.5 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white transition-colors cursor-pointer';
+            }
+        }
+
+        // 6. Filtro interactivo del Stack Tecnológico
+        function filterStack(category, activeBtn) {
+            const items = document.querySelectorAll('.stack-item');
+            const buttons = document.querySelectorAll('.stack-btn');
+
+            buttons.forEach(btn => {
+                btn.className = 'stack-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 hover:border-accent-400 border border-slate-200 dark:border-sky-800/50 transition-all cursor-pointer';
+            });
+            activeBtn.className = 'stack-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-900 dark:bg-accent-400 text-white dark:text-navy-950 transition-all cursor-pointer';
+
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.cat === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
